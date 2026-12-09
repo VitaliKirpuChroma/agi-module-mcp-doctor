@@ -1,0 +1,29 @@
+name: Request a module or a feature
+description: A module you wish your AGI had, or something this one should do.
+title: "Request: "
+labels: ["request"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should your AGI be able to do?
+      description: The outcome you want, in your own words. For example "turn my lights off when I leave".
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: Which apps, devices or services does it involve?
+      description: Names, links, anything that helps.
+  - type: dropdown
+    id: language
+    attributes:
+      label: A language you would like it in
+      options:
+        - Any
+        - Python
+        - Node.js
+        - Go
+        - C++
+    validations:
+      required: false

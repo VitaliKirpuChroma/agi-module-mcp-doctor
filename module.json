@@ -1,0 +1,23 @@
+{
+  "manifest": 1,
+  "id": "mcp-doctor",
+  "name": "MCP Doctor",
+  "version": "0.1.0",
+  "description": "Tests, lints, grades and watches any MCP server (HTTP or stdio): tool quality, token cost, error handling, open access, hidden instructions, and tools that quietly change.",
+  "author": "SINNON.NET",
+  "homepage": "https://github.com/VitaliKirpuChroma/agi-module-mcp-doctor",
+  "license": "MIT",
+  "run": ["python", "main.py"],
+  "needs": ["python"],
+  "ui": "/ui/",
+  "settings": [
+    {"key": "timeout_seconds", "label": "Timeout (seconds)", "type": "number", "default": "20", "help": "How long to wait for one answer from a server before calling it a timeout."},
+    {"key": "watch_minutes", "label": "Watch every (minutes)", "type": "number", "default": "0", "help": "Take a fresh snapshot of every server that has one this often, and tell the AGI when its tools changed. 0 turns watching off."},
+    {"key": "probe_unauthenticated", "label": "Try without the key", "type": "toggle", "default": "true", "help": "When linting an HTTP server that was given a key or token, also try it without one to see if it lets anyone in."},
+    {"key": "token_budget", "label": "Token budget", "type": "number", "default": "8000", "help": "The tool list cost (in estimated tokens) above which lint warns that a server is expensive for agents."}
+  ],
+  "events": [
+    {"type": "server_changed", "about": "A server's tools changed since its last snapshot (key: the server's name; text: what was added, removed or changed)."},
+    {"type": "grade_dropped", "about": "A server's lint grade is worse than last time (key: the server's name; text: the old and new grade)."}
+  ]
+}

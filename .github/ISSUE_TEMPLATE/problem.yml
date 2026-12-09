@@ -1,0 +1,28 @@
+name: Something does not work
+description: The module does not start, a tool fails, or the AGI does not see it.
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: What agi module check -setup says
+      description: Run it in the module's folder and paste the output.
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: The end of its log
+      description: On its page in your AGI, under "Its log".
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: Your system and AGI version
+      placeholder: Windows 11, AGI 0.1.20
