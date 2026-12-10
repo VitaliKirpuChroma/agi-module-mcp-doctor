@@ -11,7 +11,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-agi]) { color-scheme: light; --bg: #fff; --bg-2: #f6f7f9; --bg-3: #eceef2; --bg-4: #e2e5ea; --line: #dde1e6; --line-2: #cfd4db; --ink: #1f2328; --ink-2: #4c5562; --ink-3: #7a828e; --sel: #add6ff; --s-pass: #2f8a1e; --s-fail: #cf222e; --s-error: #bc4c00; --s-run: #9a6700; --s-cached: #0a7ea4; }
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; font-variant-ligatures: no-contextual; }
 [hidden] { display: none !important; }
 html, body { margin: 0; min-height: 100%; }
 body { background: var(--bg); color: var(--ink); font: 13px/1.45 var(--ui); }
